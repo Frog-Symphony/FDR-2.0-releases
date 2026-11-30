@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.25.0",
-  "notes": "本次 MINOR 更新在传统四套皮肤（经典、千禧、马拉松、PC-98）的“个人游戏库 → 通关”页新增可展开的通关回顾面板：\n\n- 总览指标：已归档、今年归档、累计游玩（归档实例的已记录时长）与最近归档。\n- 年度回顾：按归档年份查看年度高光（归档数、归档最多的分类）、值得回看的卡带（累计时长最长／最短、年度首归档）、归档节奏（活跃跨度、最忙月份、单日最高、周末占比、跨年再次归档）与通关日历热力图；点击日期可筛选当日归档。\n- 归档历程：近 6／12 个月趋势与最近归档记录。\n- 游玩时间：当前安装记录保存的累计时长分布，含未记录时长项。\n- 分类与记录：分类占比、重复归档等里程碑。\n- 点击日期、时长区间、分类或游戏高光后，可一键“查看筛选结果”滚动到对应卡带；档案筛选与个人库原有筛选组合生效，离开通关页自动清除。\n\n时间统计来自本地记录，不是外部平台数据；归档实例的累计游玩时长不代表该年度实际游玩时长。淡雅浅色／深色皮肤界面保持不变。更新器、安装替换与回退协议未改动。",
-  "published_at": "2026-11-30T09:23:54Z",
+  "version": "2.25.1",
+  "notes": "本次 MINOR 更新在传统四套皮肤（经典、千禧、马拉松、PC-98）的“个人游戏库 → 通关”页新增可展开的通关回顾面板：\n\n- 总览指标：已归档、今年归档、累计游玩（归档实例的已记录时长）与最近归档。\n- 年度回顾：按归档年份查看年度高光（归档数、归档最多的分类）、值得回看的卡带（累计时长最长／最短、年度首归档）、归档节奏（活跃跨度、最忙月份、单日最高、周末占比、跨年再次归档）与通关日历热力图；点击日期可筛选当日归档。\n- 归档历程：近 6／12 个月趋势与最近归档记录。\n- 游玩时间：当前安装记录保存的累计时长分布，含未记录时长项。\n- 分类与记录：分类占比、重复归档等里程碑。\n- 点击日期、时长区间、分类或游戏高光后，可一键“查看筛选结果”滚动到对应卡带；档案筛选与个人库原有筛选组合生效，离开通关页自动清除。\n\n时间统计来自本地记录，不是外部平台数据；归档实例的累计游玩时长不代表该年度实际游玩时长。淡雅浅色／深色皮肤界面保持不变。更新器、安装替换与回退协议未改动。\n\n修复：2.25.0 打包时漏带 Steam 状态同步组件 `resources/steam-presence/SteamPresenceProbe.exe`，升级后会丢失该功能；2.25.1 已补回（沿用 2.17.0 已验证的 Native AOT 组件，SHA-256 `832fa84dab138554016106f4b285fb5f67d1804b418db2308f906c8dbb8bd6c2`）。2.25.0 已撤回，不再提供下载。",
+  "published_at": "2026-11-30T09:35:52Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.25.0/FDR-2.25.0-windows-x64.zip",
-  "size": 62459101,
-  "sha256": "7b04607aea48674985454960dc9bd7f27f4331d12f264de058ffcf28f0797461",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.25.1/FDR-2.25.1-windows-x64.zip",
+  "size": 67550765,
+  "sha256": "cfa08ebb8091179d41a0fdd6f7143ed61fa8b5a2e25e3c22a07c7b6abe5e2439",
   "delta": {
     "schema": 1,
     "from_version": "2.24.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.25.0/FDR-2.25.0-windows-x64-delta.zip",
-    "size": 18888274,
-    "sha256": "127db8bc14ba6b7b5c97ec7ecd6e62db95b9b1262a2bf42ac64a08a8e4555590"
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.25.1/FDR-2.25.1-windows-x64-delta.zip",
+    "size": 18887865,
+    "sha256": "3c576d0901e20e4ada90cd46279f14723ec35ea0741c7410ea9adb0176ccafdb"
   }
 }
