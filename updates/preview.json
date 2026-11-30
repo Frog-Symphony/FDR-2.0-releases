@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.23.3",
-  "notes": "### FDR 2.23.3（下载引擎并行提速与体验优化）\n\n本次更新重点针对 Play 等外部下载来源与跨境直连场景升级核心下载引擎，同时纳入淡雅主题网络页交互精简，并随包保留已验证的 Steam 状态同步组件（Native AOT）。\n\n- **解锁无 `ETag` 来源并行分段**：对于返回字节范围支持与完整大小但未提供强 `ETag` 的下载源，新任务在单次下载会话内即可启用多线程并行分段；若中途中断或暂停后跨次续传，仍保持严格校验并提示从头下载，避免拼接异常文件。\n- **动态小块调度、原地写入与慢连接淘汰**：大文件按 4 MiB 动态切块由最多 16 路连接动态领取，消除尾块拖尾；采用原地偏移直写，免去 2 倍临时磁盘占用及下载完成后的全量合并拷贝；单块瞬态断流自动退避重试，遇到明显拖慢的拥塞连接会自动刷盘释放并切换重试。\n- **直连多 IP 分散与自适应优选**：直连下载在多个解析 IP 间分散建立连接，并结合实时吞吐与在途并发数动态优选较快节点、对慢节点或失败节点施加冷却避让。\n- **HTTP/2 传输层补齐**：核心网络客户端启用 HTTP/2 自适应流控窗口与 `TCP_NODELAY`，并为并行下载分段保持独立连接，避免多路复用引发队头阻塞。\n- **淡雅网络页精简**：精简淡雅主题「网络与代理」页面顶部状态与体检操作按钮。",
-  "published_at": "2026-11-28T11:23:51Z",
+  "version": "2.24.0",
+  "notes": "### FDR 2.24.0\n\n- 直连下载在部分 Cloudflare 来源连接失败时会自动尝试其他边缘节点，大文件下载可根据连接速度重新优选节点。\n- 并行下载会按文件大小调整分块，复用连接，并让空闲连接接管慢分块的剩余部分。Windows 下减少预分配文件和下载进度落盘造成的 I/O 抖动。\n- 淡雅主题调整目录、任务、侧栏导航、设置及关于与更新页面，改善封面重试按钮、中英混排和状态反馈。\n- Windows x64 提供完整便携包和以 2.23.3 为基准的文件级增量包，随包保留 Steam 状态同步组件。",
+  "published_at": "2026-11-30T04:47:25Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.23.3/FDR-2.23.3-windows-x64.zip",
-  "size": 67349465,
-  "sha256": "3b0d4a0b4df7f8149b7b280f30b7e5871af1601e5925451e8b141b789b1603c8",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.24.0/FDR-2.24.0-windows-x64.zip",
+  "size": 67401684,
+  "sha256": "4802f58971532ad90012799b1fecbe2915d3fc89201084b766780bdf49239d39",
   "delta": {
     "schema": 1,
-    "from_version": "2.23.2",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.23.3/FDR-2.23.3-windows-x64-delta.zip",
-    "size": 20827287,
-    "sha256": "5bcff36ffd3be2f6e63e7b8efae0ced9d72dc492e476bc3cd129c60faa4ec82d"
+    "from_version": "2.23.3",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.24.0/FDR-2.24.0-windows-x64-delta.zip",
+    "size": 18738778,
+    "sha256": "5b94304678a28bfa03cf901e5c776460225948cdb2f41e627e9f70cf76c17374"
   }
 }
