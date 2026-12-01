@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.26.2",
-  "notes": "## FDR 2.26.2 正式版\n\n### 修复与说明\n- 修复客户端成功升级后仍残留旧版本「上次回退」错误提示的问题（仅当回退记录的目标版本高于当前版本时展示）。\n- 完整保留 `2.26.1` 全部功能与 Native AOT Steam 状态同步组件。",
-  "published_at": "2026-12-01T08:57:42Z",
+  "version": "2.27.0",
+  "notes": "## 2.27.0 更新内容\n\n- **详情页简介与有序图文详情**：淡雅主题与经典皮肤（classic / millennium / marathon / pc98）详情页均支持同时展示「游戏简介」与有序图文「游戏详情」，支持详情插图大图预览与切换。\n- **AVIF 图片支持**：支持 Steam 详情内 AVIF 图片自动解码转码（兼容 `mif1` 主品牌）。\n- **详情解析与文本修复**：修复 Steam 详细介绍纯文本为空时回退至简短介绍、以及详情富文本内联标签跨块未闭合问题。\n- **文案精简**：精简淡雅主题各页面与详情页冗余文案。",
+  "published_at": "2026-12-01T12:03:40Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.26.2/FDR-2.26.2-windows-x64.zip",
-  "size": 67788367,
-  "sha256": "c8750c830967525971cd547f6f107948ec354a000c4219fe1b3f97bfed33915c",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.27.0/FDR-2.27.0-windows-x64.zip",
+  "size": 70336524,
+  "sha256": "9de7f68dd50eef81576247990396f8062954bab09e032c4914e80329bec5bde4",
   "delta": {
     "schema": 1,
-    "from_version": "2.26.1",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.26.2/FDR-2.26.2-windows-x64-delta.zip",
-    "size": 19125577,
-    "sha256": "288a646aa68d96b3e7b7d07a5c8082fcb19a5a1621a83e88bb6a1e67c56593b9"
+    "from_version": "2.26.2",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.27.0/FDR-2.27.0-windows-x64-delta.zip",
+    "size": 21673674,
+    "sha256": "a24327056d3353624e59d48f0c9fae870baf440337a2ab5e8818bac5f57a550e"
   }
 }
