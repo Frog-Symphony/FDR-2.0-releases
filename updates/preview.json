@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.26.1",
-  "notes": "## FDR 2.26.1 正式版\n\n### 修复与说明\n- 修复 `2.26.0` 中 `AppState.qml` / `AppDialogs.qml` / `SoftAppDialogs.qml` QML 属性声明导致启动退出的问题（已通过隔离启动存活验收）。\n- 包含 `2.26.0` 全部新特性：档案与设置云同步（天翼云盘）、下载限速与队列完成后动作、个人库状态细化 / 评分 / 短评、跨盘搬迁与空间盘点、WebDAV / 本地同步目录多后端、自定义本地游戏导入、进阶启动配置、按需存档探测与条件式摇号器。",
-  "published_at": "2026-12-01T08:16:13Z",
+  "version": "2.26.2",
+  "notes": "## FDR 2.26.2 正式版\n\n### 修复与说明\n- 修复客户端成功升级后仍残留旧版本「上次回退」错误提示的问题（仅当回退记录的目标版本高于当前版本时展示）。\n- 完整保留 `2.26.1` 全部功能与 Native AOT Steam 状态同步组件。",
+  "published_at": "2026-12-01T08:57:42Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.26.1/FDR-2.26.1-windows-x64.zip",
-  "size": 67787882,
-  "sha256": "89638be2fc7e75cd44ed3404390f7881117a13fc3fed8b740b14f6a0c239e3ac",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.26.2/FDR-2.26.2-windows-x64.zip",
+  "size": 67788367,
+  "sha256": "c8750c830967525971cd547f6f107948ec354a000c4219fe1b3f97bfed33915c",
   "delta": {
     "schema": 1,
-    "from_version": "2.25.1",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.26.1/FDR-2.26.1-windows-x64-delta.zip",
-    "size": 19125039,
-    "sha256": "ef7f4e074f7db6d5eb4851d274fd3261c0b22d1a13c692dabd9606f0d1176d70"
+    "from_version": "2.26.1",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.26.2/FDR-2.26.2-windows-x64-delta.zip",
+    "size": 19125577,
+    "sha256": "288a646aa68d96b3e7b7d07a5c8082fcb19a5a1621a83e88bb6a1e67c56593b9"
   }
 }
