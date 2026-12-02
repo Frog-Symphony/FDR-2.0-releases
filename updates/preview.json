@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.27.1",
-  "notes": "## 2.27.1 更新内容\n\n- **下载限流恢复**：遇到 HTTP 429 后统一等待并逐步降低分段并发，避免快速重复请求；持续限流时保留进度，不再切换线路反复尝试。\n- **修复反复要求重下**：无强 ETag 的来源使用单流下载，恢复时核对已有片段，避免新任务因并行分片中断而陷入重下循环。\n- **网络自动恢复**：临时线路回退锁冷却后重新尝试首选线路，区分来源限流与线路故障。\n- **淡雅设置与更新日志**：统一设置标签名称，精简诊断页，改善更新说明的排版与字号层级。\n\n已存在的无强 ETag 并行任务仍需确认从头下载；不会强行拼接未经校验的分片。复核单流片段时仍会消耗相应网络流量。\n\nWindows x64 正式版。2.27.0 可使用增量更新，其他版本使用完整包；保留 FDRData、Downloads 和已有游戏目录。随包包含 Steam 状态同步组件。",
-  "published_at": "2026-12-02T01:48:05Z",
+  "version": "2.28.0",
+  "notes": "## 2.28.0 更新内容\n\n- 恢复下载加速：支持字节范围且总长明确的大文件，无／弱 ETag 也默认并行下载，不新增模式开关。\n- 分片继续下载：暂停或失败后允许复用无强 ETag 的已保存分片，不再仅因缺少 ETag 要求从头下载。\n- 限流后恢复速度：HTTP 429 共享冷却并降低并发，冷却结束且稳定至少 30 秒并完成工作段后逐路恢复。\n- 保留明确异常检查与进度：范围、总长、已有强 ETag 或可用修改时间不匹配时拒绝拼接，不自动删进度或循环重下。\n\n### 下载行为调整\n默认优先速度：无强 ETag 的分片恢复不能完全排除等长不同版本内容混用的风险。已有强 ETag 仍严格匹配。无需迁移数据或开启设置。\n2.27.1 已产生的单流片段仍通过前缀复核继续，不会直接转换成并行；旧版已标记“必须从头下载”的任务不自动迁移状态。持续限流超过重试预算或初始探针收到 429 时保留进度，稍后继续。\n\nWindows x64 正式版；2.27.1 可用增量包，其他版本使用完整包。保留 FDRData、Downloads 和已有游戏目录，随包包含 Steam 状态同步组件。\n下载相关 95 项测试及最终并行／无 ETag 定向回归通过；尚未进行真实 Play 来源新旧版本同时间窗测速，不承诺具体提速倍数。更新器未改动，按轻量发布范围验收；Linux 未发包。",
+  "published_at": "2026-12-02T06:58:03Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.27.1/FDR-2.27.1-windows-x64.zip",
-  "size": 70393763,
-  "sha256": "84afd9b5fe708c0df9595d7ddbc4f0c98e026ba131770f7d3adab67efef2392f",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.28.0/FDR-2.28.0-windows-x64.zip",
+  "size": 70384761,
+  "sha256": "7770a4383a1fcd66d6bceaed83f58bc61baa34a69cbc1cef054659b88e807e6b",
   "delta": {
     "schema": 1,
-    "from_version": "2.27.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.27.1/FDR-2.27.1-windows-x64-delta.zip",
-    "size": 21730859,
-    "sha256": "3b3df4a08163c9d855cd1c99f1c1e98158b6caa6da9cf958cd20f92e1dc00954"
+    "from_version": "2.27.1",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.28.0/FDR-2.28.0-windows-x64-delta.zip",
+    "size": 15675035,
+    "sha256": "fba2787d54d2fc640874cec490dce385957a6f87374d98eefa8d3685a56c6828"
   }
 }
