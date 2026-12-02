@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.28.1",
-  "notes": "## 本次更新\n\n- 修复传统皮肤下从其他标签页切回“全部游戏”或“我的收藏”时滚动位置被重置到顶部的问题，切回后将自动恢复此前浏览位置。\n- 修复从“我的收藏”切回“全部游戏”同步分页时误触发滚动清零的问题，仅在用户主动翻页时回顶。",
-  "published_at": "2026-12-02T08:30:35Z",
+  "version": "2.28.2",
+  "notes": "## 2.28.2\n\n- 修复「通关」页中 SQLite 时间戳格式（`YYYY-MM-DD HH:MM:SS`）导致「通关档案」误提示「还没有通关归档」的问题；\n- 优化已通关且不保留本地游戏文件时的状态展示，将红色「目录失效」改为中性「仅留记录」。",
+  "published_at": "2026-12-02T14:07:59Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.28.1/FDR-2.28.1-windows-x64.zip",
-  "size": 70384461,
-  "sha256": "d05a23f35d9ee9275d6699ce7f02db2e4c0a6d739d34b902cf997f005156d554",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.28.2/FDR-2.28.2-windows-x64.zip",
+  "size": 70389757,
+  "sha256": "387773f18bcc7673b3331c24788a3e8f3625608a5edb212c2e5b10e35d391b1f",
   "delta": {
     "schema": 1,
-    "from_version": "2.28.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.28.1/FDR-2.28.1-windows-x64-delta.zip",
-    "size": 21721556,
-    "sha256": "7eada6f31bd6c5fbd3d3c01798d74ea6565ad9f80f53e4db7ff0b7c01bd0caf1"
+    "from_version": "2.28.1",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.28.2/FDR-2.28.2-windows-x64-delta.zip",
+    "size": 21726857,
+    "sha256": "19a8b74bbf1564cac81943a23c33a562aac056f00d22528f6c769323ec3b302f"
   }
 }
