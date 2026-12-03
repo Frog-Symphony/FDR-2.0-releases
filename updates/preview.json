@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.29.0",
-  "notes": "## 2.29.0\n\n- 六套皮肤统一记忆目录与个人库筛选状态；统一目录、封面缓存与收藏预取。\n- 安装成功后可自动清理任务（包含本次安装完成的 RAR 续卷），与删除安装包独立设置。\n- 六套皮肤均支持缺少文件基线时确认重新下载完整版；修复个人库分类匹配和下载任务中文名显示。\n- 客户端更新显示下载速度，并可切换连接方式。\n- 修复淡雅目录同步失败误报成功；分段下载支持 HTTP 日期格式的限流等待时间。",
-  "published_at": "2026-12-03T02:45:24Z",
+  "version": "2.30.0",
+  "notes": "## 2.30.0\n\n- Play 下载页返回 404 时，先在同一线路补试一次，再尝试其他已启用线路；仍不可用时显示明确错误，并保留手动继续入口。\n- 淡雅主题优化游戏更新检查的排序、筛选和版本展示，改进详情弹窗与下载任务反馈。\n- 修复游戏更新下载目录选择，以及部分已通关游戏清理文件后重新下载、安装失败的问题。",
+  "published_at": "2026-12-03T10:08:46Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.29.0/FDR-2.29.0-windows-x64.zip",
-  "size": 70420783,
-  "sha256": "58508c226f4e69b14438a715f2a8af9b4114f41bc1ad911d15b2156b35e1dc0f",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.30.0/FDR-2.30.0-windows-x64.zip",
+  "size": 70448360,
+  "sha256": "c3c00d1f32a82d8b4c5416d0d62c774f1a802e73d014b5233a7b679d7f4592d0",
   "delta": {
     "schema": 1,
-    "from_version": "2.28.2",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.29.0/FDR-2.29.0-windows-x64-delta.zip",
-    "size": 21757884,
-    "sha256": "15e5436d9a5d0a1c80e304423d7752ac6702967549f77cab54e2a6e2843abad1"
+    "from_version": "2.29.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.30.0/FDR-2.30.0-windows-x64-delta.zip",
+    "size": 23855444,
+    "sha256": "32c356d962bf8c10c4ee61e3b7f624443786933cf246779d776ebea432e5c8e8"
   }
 }
