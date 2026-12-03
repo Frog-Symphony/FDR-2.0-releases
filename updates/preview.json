@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.28.2",
-  "notes": "## 2.28.2\n\n- 修复「通关」页中 SQLite 时间戳格式（`YYYY-MM-DD HH:MM:SS`）导致「通关档案」误提示「还没有通关归档」的问题；\n- 优化已通关且不保留本地游戏文件时的状态展示，将红色「目录失效」改为中性「仅留记录」。",
-  "published_at": "2026-12-02T14:07:59Z",
+  "version": "2.29.0",
+  "notes": "## 2.29.0\n\n- 六套皮肤统一记忆目录与个人库筛选状态；统一目录、封面缓存与收藏预取。\n- 安装成功后可自动清理任务（包含本次安装完成的 RAR 续卷），与删除安装包独立设置。\n- 六套皮肤均支持缺少文件基线时确认重新下载完整版；修复个人库分类匹配和下载任务中文名显示。\n- 客户端更新显示下载速度，并可切换连接方式。\n- 修复淡雅目录同步失败误报成功；分段下载支持 HTTP 日期格式的限流等待时间。",
+  "published_at": "2026-12-03T02:45:24Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.28.2/FDR-2.28.2-windows-x64.zip",
-  "size": 70389757,
-  "sha256": "387773f18bcc7673b3331c24788a3e8f3625608a5edb212c2e5b10e35d391b1f",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.29.0/FDR-2.29.0-windows-x64.zip",
+  "size": 70420783,
+  "sha256": "58508c226f4e69b14438a715f2a8af9b4114f41bc1ad911d15b2156b35e1dc0f",
   "delta": {
     "schema": 1,
-    "from_version": "2.28.1",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.28.2/FDR-2.28.2-windows-x64-delta.zip",
-    "size": 21726857,
-    "sha256": "19a8b74bbf1564cac81943a23c33a562aac056f00d22528f6c769323ec3b302f"
+    "from_version": "2.28.2",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.29.0/FDR-2.29.0-windows-x64-delta.zip",
+    "size": 21757884,
+    "sha256": "15e5436d9a5d0a1c80e304423d7752ac6702967549f77cab54e2a6e2843abad1"
   }
 }
