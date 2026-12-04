@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.30.0",
-  "notes": "## 2.30.0\n\n- Play 下载页返回 404 时，先在同一线路补试一次，再尝试其他已启用线路；仍不可用时显示明确错误，并保留手动继续入口。\n- 淡雅主题优化游戏更新检查的排序、筛选和版本展示，改进详情弹窗与下载任务反馈。\n- 修复游戏更新下载目录选择，以及部分已通关游戏清理文件后重新下载、安装失败的问题。",
-  "published_at": "2026-12-03T10:08:46Z",
+  "version": "2.31.0",
+  "notes": "## FDR 2.31.0 · Windows x64\n\n- 存储管理支持移除失效的 FDR 数据目录登记；当前使用的数据目录不会被移除。\n- 诊断报告补充维护锁占用和冲突信息，并对操作记录脱敏。\n- 游戏筛选记忆默认开启，仍可在设置中关闭。\n- 淡雅主题调整存储管理和下载队列布局，修复右键误触与残留焦点，并简化游戏更新完成提示。\n\n提供完整便携包和从 2.30.0 更新的文件级增量包。",
+  "published_at": "2026-12-04T11:33:54Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.30.0/FDR-2.30.0-windows-x64.zip",
-  "size": 70448360,
-  "sha256": "c3c00d1f32a82d8b4c5416d0d62c774f1a802e73d014b5233a7b679d7f4592d0",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.31.0/FDR-2.31.0-windows-x64.zip",
+  "size": 70475868,
+  "sha256": "180010e7d75ee625fdcb1e1fa13b60cf405df950b6a0652fbca4852090fbdfa3",
   "delta": {
     "schema": 1,
-    "from_version": "2.29.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.30.0/FDR-2.30.0-windows-x64-delta.zip",
-    "size": 23855444,
-    "sha256": "32c356d962bf8c10c4ee61e3b7f624443786933cf246779d776ebea432e5c8e8"
+    "from_version": "2.30.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.31.0/FDR-2.31.0-windows-x64-delta.zip",
+    "size": 21810889,
+    "sha256": "4c61a52478233fbe2140c069b7bd135114956a07afd9496f7ae9c704765672ac"
   }
 }
