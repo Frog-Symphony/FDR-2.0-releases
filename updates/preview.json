@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.31.0",
-  "notes": "## FDR 2.31.0 · Windows x64\n\n- 存储管理支持移除失效的 FDR 数据目录登记；当前使用的数据目录不会被移除。\n- 诊断报告补充维护锁占用和冲突信息，并对操作记录脱敏。\n- 游戏筛选记忆默认开启，仍可在设置中关闭。\n- 淡雅主题调整存储管理和下载队列布局，修复右键误触与残留焦点，并简化游戏更新完成提示。\n\n提供完整便携包和从 2.30.0 更新的文件级增量包。",
-  "published_at": "2026-12-04T11:33:54Z",
+  "version": "2.32.0",
+  "notes": "修复核心重启后 FDR 会话脱离监控、优化淡雅主题配色排版与文本框右键编辑菜单，并接入 Windows 深色标题栏适配。",
+  "published_at": "2026-12-05T05:51:43Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.31.0/FDR-2.31.0-windows-x64.zip",
-  "size": 70475868,
-  "sha256": "180010e7d75ee625fdcb1e1fa13b60cf405df950b6a0652fbca4852090fbdfa3",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.32.0/FDR-2.32.0-windows-x64.zip",
+  "size": 70524430,
+  "sha256": "68dd7d6c2f75e77755c29e023dc17111dc1f8466078ed83ac4ae8723febebd90",
   "delta": {
     "schema": 1,
-    "from_version": "2.30.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.31.0/FDR-2.31.0-windows-x64-delta.zip",
-    "size": 21810889,
-    "sha256": "4c61a52478233fbe2140c069b7bd135114956a07afd9496f7ae9c704765672ac"
+    "from_version": "2.31.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.32.0/FDR-2.32.0-windows-x64-delta.zip",
+    "size": 21859452,
+    "sha256": "a39465af780ac355ca90a7935740f4e220f05ae0c20426a201913fc2f3368ec0"
   }
 }
