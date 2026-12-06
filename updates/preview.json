@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.32.0",
-  "notes": "修复核心重启后 FDR 会话脱离监控、优化淡雅主题配色排版与文本框右键编辑菜单，并接入 Windows 深色标题栏适配。",
-  "published_at": "2026-12-05T05:51:43Z",
+  "version": "2.33.0",
+  "notes": "## FDR 2.33.0 (Windows x64)\n\n- 暴露缺失基线标识，并支持多安装实例优先更新低版本目录。\n- 修复安装目录被手动删除后无法重新下载的问题，缺失基线重下安装完成后自动清理无基线旧记录。\n- 全面修复双皮肤（传统与淡雅）在详情页、目录页、个人库与下载队列中的状态闭环、按钮可达性与防重入保护。\n- 统一淡雅主题个人库列表模式与更新检查列表排布，精简下载管理页与网络线路列表操作并优化提示交互。",
+  "published_at": "2026-12-06T10:11:56Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.32.0/FDR-2.32.0-windows-x64.zip",
-  "size": 70524430,
-  "sha256": "68dd7d6c2f75e77755c29e023dc17111dc1f8466078ed83ac4ae8723febebd90",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.33.0/FDR-2.33.0-windows-x64.zip",
+  "size": 70561324,
+  "sha256": "f6b4b29619e4c403b3e8d32eec1ed23e66536ed2c983db84d2d2e6b4cd16644e",
   "delta": {
     "schema": 1,
-    "from_version": "2.31.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.32.0/FDR-2.32.0-windows-x64-delta.zip",
-    "size": 21859452,
-    "sha256": "a39465af780ac355ca90a7935740f4e220f05ae0c20426a201913fc2f3368ec0"
+    "from_version": "2.32.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.33.0/FDR-2.33.0-windows-x64-delta.zip",
+    "size": 21896346,
+    "sha256": "fac82ccbffac36e157c3747270320eab24e7a4cd92a5396c0cab5fb7a03c4c20"
   }
 }
