@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.33.0",
-  "notes": "## FDR 2.33.0 (Windows x64)\n\n- 暴露缺失基线标识，并支持多安装实例优先更新低版本目录。\n- 修复安装目录被手动删除后无法重新下载的问题，缺失基线重下安装完成后自动清理无基线旧记录。\n- 全面修复双皮肤（传统与淡雅）在详情页、目录页、个人库与下载队列中的状态闭环、按钮可达性与防重入保护。\n- 统一淡雅主题个人库列表模式与更新检查列表排布，精简下载管理页与网络线路列表操作并优化提示交互。",
-  "published_at": "2026-12-06T10:11:56Z",
+  "version": "2.34.0",
+  "notes": "## FDR 2.34.0\n\n正式发布 2.34.0。本次除客户端功能更新外，首次提供 **Linux x86_64 原生发行版**；同步修正了 Linux 包体过大的问题——上一版 Linux 整包因误带未使用的 Qt 模块（含 WebEngine 等）体积达 Windows 包的约 2.45 倍，现改为按 ELF `DT_NEEDED` 依赖闭包收集运行库并补齐 QML 模块，Linux 整包降至约 56 MB。\n\n### 新增\n- **Linux 原生发行版（首次）**：新增跨平台抽象层（`core`/`desktop/qt` PAL）、Linux 下基于 umu-run / Proton 的启动链路、Qt 平台集成与 `build-linux.sh` 构建打包脚本；配合 CI 产出 Linux x86_64 包。\n- **MCP Agent 接口**：核心新增 HTTP `/mcp` 端点与 `--mcp` stdio 服务，提供目录与游戏库查询、下载/安装等工具；新增「一键复制 Agent 接入配置」，支持从游戏库与集成设置发起。\n- 新增 Wikipedia 来源抓取（目录采集）；基础目录更新至 `20261207T170415Z`。\n\n### 修复与优化\n- Steam 副标题匹配更稳定；详情查询失败与搜索框含空格不再报错。\n- 双皮肤（传统/淡雅）修复详情页、目录页、个人库与下载队列的图片加载态、按钮可达性与状态闭环。\n- 截图保存失败时可复制错误信息；新增子进程退出保护。\n- 打包：Linux 改为闭包收集 Qt 运行库并部署 QML 模块，避免漏带与冗余；构建脚本、CI 与格式/Clippy 修复。\n\n### 附件与校验\n- Windows x64 整包：`FDR-2.34.0-windows-x64.zip`，71,340,367 字节，SHA-256 `bfae9ba3ab8817b331ba3c961b20879797fa1e249e9f95ebcb4ec10b7dad1ef5`。\n- Windows x64 增量包（基于 2.33.0）：`FDR-2.34.0-windows-x64-delta.zip`，25,240,307 字节，SHA-256 `86ff5b840e6948aa59ce3fad5f71afb85630ce1c6a3b9dfd1f03b3fb1eb53536`。\n- Linux x86_64 整包：`FDR-2.34.0-linux-x86_64.zip`，56,344,015 字节，SHA-256 `c8d809ec2eab1c389227ec9031b2b6bd5ce77881f9023eb61caa20980e200bb1`。\n\n### Linux 包体说明\n- 上一版 Linux 包（本版首包）曾因 `build-linux.sh` 全量复制 Qt 安装目录的 `libQt6*.so.6`，误带 `libQt6WebEngineCore`（单文件解压约 204 MB）等未使用模块，整包 174,961,730 字节，约为 Windows 版的 2.45 倍。\n- 现已按 `DT_NEEDED` 依赖闭包裁剪，仅保留 20 个实际使用的 Qt 库，并显式部署 `QtQuick`/`QtQml` QML 模块；当前 Linux 整包降至 56,344,015 字节，小于 Windows 整包。相关规则已写入 `docs/cross-platform-linux.md`。\n- Linux 包尚未在 CachyOS/Arch 实机完成图形会话交互验收，仅完成构建、依赖完整性（`ldd` 无缺库）与 offscreen 启动健康检查。",
+  "published_at": "2026-12-08T01:29:52Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.33.0/FDR-2.33.0-windows-x64.zip",
-  "size": 70561324,
-  "sha256": "f6b4b29619e4c403b3e8d32eec1ed23e66536ed2c983db84d2d2e6b4cd16644e",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.34.0/FDR-2.34.0-windows-x64.zip",
+  "size": 71340367,
+  "sha256": "bfae9ba3ab8817b331ba3c961b20879797fa1e249e9f95ebcb4ec10b7dad1ef5",
   "delta": {
     "schema": 1,
-    "from_version": "2.32.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.33.0/FDR-2.33.0-windows-x64-delta.zip",
-    "size": 21896346,
-    "sha256": "fac82ccbffac36e157c3747270320eab24e7a4cd92a5396c0cab5fb7a03c4c20"
+    "from_version": "2.33.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.34.0/FDR-2.34.0-windows-x64-delta.zip",
+    "size": 25240307,
+    "sha256": "86ff5b840e6948aa59ce3fad5f71afb85630ce1c6a3b9dfd1f03b3fb1eb53536"
   }
 }
