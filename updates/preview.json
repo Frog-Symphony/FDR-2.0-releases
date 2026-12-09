@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.34.1",
-  "notes": "# FDR 2.34.1\n\n本次为 PATCH 修复版本，Windows x64 与 Linux x86_64 同步发布，版本号保持一致。\n\n## 修复\n\n- **Linux 界面文字渲染**：在 Wayland 桌面（如 KDE Plasma）下，进入设置等页面后部分次要文字、导航项与说明文字会渲染为实心灰色方块（保留原文字宽高、无内容）。原因是 OpenGL 距离场字形图集在部分显卡/驱动（此例为 VMware SVGA3D + Mesa）上损坏。改为在 Linux 上使用原生字形渲染（`QQuickWindow::NativeTextRendering`），Windows 维持原有渲染方式；同时保留灰度抗锯齿、无次像素彩边。可用环境变量 `FDR_TEXT_RENDERING=qt` 回退到旧渲染路径。\n- **默认「最新」排序退化**：整批导入游戏后，「最近更新」排序会把全部游戏视为同一时间并退化为按名称字母序，导致默认列表显示的是老游戏。改为按来源修改时间排序，无来源日期者置后；升级后会自动重算已有资料库，使排序恢复为真实最新。\n- Linux 补齐 `wayland-graphics-integration-client` 图形插件与 `$ORIGIN/lib` 运行库搜索路径，修复在未安装同版本系统 Qt 的干净 Linux 系统上启动失败（构建门禁同步加强）。\n\n## 随包目录\n\n- 随包离线基础目录滚动更新至 `20261207T182119Z`。\n\n## 说明\n\n- Windows 本版主要与 Linux 保持同版本号并合入上述公共修复；Windows 的文字渲染路径未改动。\n- 便携 ZIP 解压即用。更新器与安装替换协议未改动，按分级验收范围执行轻量验收。",
-  "published_at": "2026-12-08T09:50:07Z",
+  "version": "2.35.0",
+  "notes": "# FDR 2.35.0 发行说明\n\nFDR 2.35.0 为向后兼容的功能更新，新增 Steam 游戏愿望单与目录收录提醒，并带来双语标题、愿望单交互与多处界面修复和性能优化。Windows x64 与 Linux x86_64 版本号一致。\n\n## 新增功能\n\n- **Steam 游戏愿望单与收录提醒**：新增 Steam 游戏愿望单管理，可导入 Steam 愿望单并在游戏进入目录时提醒；支持批量导入时补全缺失或非竖版旧封面，移除操作增加二级确认弹窗。\n- **愿望单商店信息与双语标题**：统一愿望单封面的代理缓存，并在全部游戏列表中展示双语标题；为游戏更新列表接口补充原名字段，便于按原名检索与展示。\n- **愿望单右键菜单**：愿望单游戏卡片在全皮肤统一接入右键菜单，操作入口与其他列表保持一致。\n\n## 修复\n\n- 修复档案同步导出快照引用不存在的 `games` 列的问题。\n- 下载任务面向用户的来源错误文案统一以「Play」表述，并对存量记录做迁移。\n- 修复愿望单通知跳转、淡雅目录封面放大与传统皮肤标题显示。\n- 游戏库网格卡片同时显示 R18+ 与已通关徽章，避免互相遮挡。\n- 修复淡雅愿望单网格卡片移除按钮撑满封面。\n- 恢复「全部游戏」网格卡片隐藏英文原名行，使底部分类与体积对齐。\n- 更新日志写锁失败时保留系统错误信息，并改为短暂重试被继承的瞬时占用。\n- 为客户端启动失败路径补充弹窗与日志错误提示。\n\n## 性能与重构\n\n- 网格卡片与列表行按视图互斥加载封面，避免重复解码。\n- 愿望单批量补全商店信息改为受控并发，避免串行阻塞。\n- 抽离淡雅主题共用的列表行、网格封面卡片、列宽计算与跑马灯文本组件，统一四种界面列表模式。\n\n## 其他\n\n- 随包离线基础目录更新至 `20261208T181824Z`（3,584 款游戏）。\n- 更新器与安装替换、回退协议未改动。",
+  "published_at": "2026-12-09T10:28:03Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.34.1/FDR-2.34.1-windows-x64.zip",
-  "size": 66228955,
-  "sha256": "330bd44ec1594a52f386da1e7e94ef30c836ff4b22120f980bf160e8722b20c3",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.35.0/FDR-2.35.0-windows-x64.zip",
+  "size": 71673954,
+  "sha256": "f0cc7ae58c058c3a2997793cffe7f3d245d0d5fe9f4586ec5833fe9dfc53e4a8",
   "delta": {
     "schema": 1,
-    "from_version": "2.34.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.34.1/FDR-2.34.1-windows-x64-delta.zip",
-    "size": 23098926,
-    "sha256": "be09fe5e54621b8fe527ae3df59f88a0ffd4d6e073fa35dc2bf6ce8000325906"
+    "from_version": "2.34.1",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.35.0/FDR-2.35.0-windows-x64-delta.zip",
+    "size": 30617138,
+    "sha256": "c60e00679b554098dbabf36eebf6c2ca1ef2660940314d14af5d6b16c5f14207"
   }
 }
