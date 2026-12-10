@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.36.0",
-  "notes": "## FDR 2.36.0\n\n### 新增\n\n- Linux 兼容层（Proton／Wine）启动配置：可在「设置 → 游戏库与集成 → 游戏启动」配置默认游戏语言（简体中文／繁体中文／英语／日语／跟随系统）、Proton 兼容工具（自动探测／本机已安装工具／自定义路径）、全局附加启动参数与附加环境变量。\n- 兼容层启动自动注入语言环境变量（默认简体中文），修复未注入语言时游戏一律按 en-US 启动的问题。\n- 个人库新增「进阶启动（环境变量）」，支持按游戏覆盖环境变量与启动参数。\n- 新增 `/api/v1/settings/launch` 接口与本机 Proton 工具枚举；相关设置区块仅在 Linux 显示。\n\n### 随包内容\n\n- 随包离线基础目录：`20261210T101810Z`。\n\n### 说明\n\n- 更新器与安装／回退协议未改动，本次按轻量升级验收。\n- Wine／Proton 的语言／代码页在前缀首次创建时写入，已用英文初始化的旧前缀需重建后生效；系统未生成对应 locale 时需先 `locale-gen`。\n- Linux 实机可见启动未在本轮验收。",
-  "published_at": "2026-12-10T13:54:52Z",
+  "version": "2.36.1",
+  "notes": "## FDR 2.36.1\n\n### 修复\n\n- 传统四套皮肤（经典／千禧／黑客／PC-98）的游戏详情页「个人状态／评分／短评／保存评价」区域布局错位：状态与评分下拉框在窄宽度下溢出、短评输入框与保存按钮挤在同一行。现改为下拉框等分填充剩余宽度、短评输入独占整行、保存按钮独立右对齐一行，窄窗口下不再重叠错位。\n\n### 随包内容\n\n- 随包离线基础目录：`20261210T101810Z`（6,129 款游戏）。\n\n### 平台\n\n- Windows x64：提供整包与基于 `2.36.0` 的文件级增量包。\n- Linux x86_64：同步版本，在 CachyOS（Qt 6.12.1）构建。\n\n### 说明\n\n- 更新器与安装／回退协议未改动，本次按轻量升级验收。\n- Linux 包未在完全无系统 Qt 的干净环境做安装级启动验收，也未在真实图形桌面完成登录、目录浏览、下载安装等交互全流程。",
+  "published_at": "2026-12-10T18:14:52Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.0/FDR-2.36.0-windows-x64.zip",
-  "size": 71659888,
-  "sha256": "9cc801b510bb3b396df528ca0fb68a9211124fe4fe6741ebeeb6f2ed0ca92607",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.1/FDR-2.36.1-windows-x64.zip",
+  "size": 71660689,
+  "sha256": "d444250a216310c985c5c3654af8229c2324f00ba35ceb6186b7a1f35c878912",
   "delta": {
     "schema": 1,
-    "from_version": "2.35.0",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.0/FDR-2.36.0-windows-x64-delta.zip",
-    "size": 25510987,
-    "sha256": "cff9455daa759376d53c1c1b7dd2c80b7af52a73a12603cab6e34938545ede90"
+    "from_version": "2.36.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.1/FDR-2.36.1-windows-x64-delta.zip",
+    "size": 22064792,
+    "sha256": "c8d86e1806030ad269b1b896c24a554715166708932b783827ae72441a2215fa"
   }
 }
