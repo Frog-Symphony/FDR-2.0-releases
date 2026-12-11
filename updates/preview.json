@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.36.3",
-  "notes": "# FDR 2.36.3 发行说明\n\nFDR 2.36.3 为 2.36.2 的 PATCH 修复版，修复 Linux 端回归，并防止发布包内核心与客户端不同步。\n\n- **修复 Linux（KDE 原生）文件对话框所有目录显示为空**：便携包 `qt.conf` 锁定 Qt 插件路径，导致 KF6 KIO 找不到 `kf6/kio` 协议 worker，KDE 原生文件对话框能弹出但列表全空。现在程序启动时把系统 Qt 插件目录追加回 `libraryPaths`（随包路径优先、系统兜底），对话框可正常列出文件。\n- **修复 Linux「选择游戏启动文件」看不到文件**：可执行文件过滤器不再硬编码 `*.exe`，按平台使用「所有文件」。\n- **修复 Linux「本机接口失败 HTTP 404」**：发布包内 `fdr-core` 必须与 Qt 客户端同批同步构建。新增构建门禁，核心缺少 `/settings/launch` 等路由时直接拒绝打包，避免「新前端 + 旧核心」的坏包。\n- 随包离线基础目录维持 `20261210T181835Z`（与公开 `latest.json` 一致）。\n\n适用范围：Windows x64 与 Linux x86_64。更新模块未改动；Windows 提供基于 2.36.2 的文件级增量包，Linux 暂只发布整包。",
-  "published_at": "2026-12-11T01:57:55Z",
+  "version": "2.36.4",
+  "notes": "# FDR 2.36.4 发行说明\n\nFDR 2.36.4 为 2.36.3 的 PATCH 修复版，修复天翼云登录约一周后失效与系统凭据库服务名不一致导致「切换构建后突然退出登录／代理密码丢失」的问题，并统一天翼云会话与凭据处理。\n\n- **修复天翼云登录约一周后失效**：天翼云网页端使用滑动续期，旧实现只在扫码时写一次 Cookie，此后响应中的 `Set-Cookie` 全部丢弃，票据从签发时刻起只减不增；同时 Cookie 被压成扁平串，丢失 `Domain/Path/Expires`，跨子域同名 Cookie 被合并，采集范围也漏了 `api/m/upload.cloud.189.cn`。现改为基于 `cookie_store` 的持久化 Cookie 库，保留完整作用域并整份序列化进系统凭据库，响应中的 `Set-Cookie` 合并回写；启动及每 3 小时访问云盘主页触发滑动续期，旧扁平串自动迁移。扫码/校验/取链/云存档统一 UA 为同一 Chrome 标识；失效判定仅以服务端明确返回的 `InvalidSessionKey` 一类错误码为准，空响应与风控/限流码改为未验证，避免误导用户重扫。\n- **修复切换构建后「突然退出登录／代理密码丢失」**：`native-prototype` 构建过去把天翼云会话与代理密码写到 `org.frogsymphony.fdr.native-qt-protocol-test(.network-proxy)`，与正式构建的 `org.frogsymphony.fdr(.network-proxy)` 互不可见。现将两处凭据服务名固定为正式名，旧测试名仅作一次性迁移来源；启动时若新旧两条并存，按未过期 Cookie 数量择优，命中旧条目则写回正式名并删除旧条目；代理密码读取旧名命中时同样写回并删除旧条目；`clear/delete` 同时清理旧测试名残留。\n- 随包离线基础目录维持 `20261210T181835Z`（与公开 `latest.json` 一致）。\n\n适用范围：Windows x64 与 Linux x86_64。更新模块未改动；Windows 提供基于 2.36.3 的文件级增量包，Linux 暂只发布整包。",
+  "published_at": "2026-12-11T09:35:47Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.3/FDR-2.36.3-windows-x64.zip",
-  "size": 71663024,
-  "sha256": "6150729b31f9c13a88524c9f25969a4df408a8876960de285f4b6ac7caaa6984",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.4/FDR-2.36.4-windows-x64.zip",
+  "size": 71743533,
+  "sha256": "ef1fd4f75135b9c91d757e579c4174c9aae1f33da25c8819487b2b8ac31ccdec",
   "delta": {
     "schema": 1,
-    "from_version": "2.36.2",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.3/FDR-2.36.3-windows-x64-delta.zip",
-    "size": 22066236,
-    "sha256": "092d17febdcde264e382dcee55bce4e508393d4629aea9672a9f684fca55fdf9"
+    "from_version": "2.36.3",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.4/FDR-2.36.4-windows-x64-delta.zip",
+    "size": 16763468,
+    "sha256": "9ab7ab352c562e537d3eea82448f9b98cb7d9e57429b0e1ba01c6576e49b15f6"
   }
 }
