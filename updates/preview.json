@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.36.2",
-  "notes": "## FDR 2.36.2\n\n### 修复\n\n- 修复 Linux 客户端无法更新的问题：此前的更新清单只提供 Windows 单平台条目，Linux 客户端会下载到 Windows 整包，解压后在安装阶段因找不到 Linux 命名的 `resources/core/fdr-core` 而报「更新安装器未能启动」。现为 Linux 提供独立更新清单并校验平台与架构，不再下载错误平台的包。\n- 修复 Linux 更新安装器的就绪握手格式（此前即使平台正确也会报「更新安装器握手无效」），现在可正常完成下载、校验、退出替换与重启。\n- 修复后，Windows 与 Linux 客户端分别读取各自平台清单，后续版本可正常自动更新。\n\n### 重要提示（致歉）\n\n本次缺陷导致使用 2.36.1 及更早版本 Linux 客户端的用户无法通过自动更新升级，我们对此深表歉意。旧版 Linux 客户端内置的是有缺陷的更新逻辑，无法自我修复，请受影响的 Linux 用户手动下载本页面的 Linux x86_64 整包，覆盖安装到原程序目录即可（个人数据 `FDRData` 会保留）；完成这一次手动覆盖后，后续版本即可正常自动更新。Windows 用户不受影响，会自动收到本次更新。\n\n### 随包内容\n\n- 随包离线基础目录：`20261210T181835Z`。\n\n### 平台\n\n- Windows x64：提供整包与基于 2.36.1 的文件级增量包。\n- Linux x86_64：提供整包。",
-  "published_at": "2026-12-10T19:35:22Z",
+  "version": "2.36.3",
+  "notes": "# FDR 2.36.3 发行说明\n\nFDR 2.36.3 为 2.36.2 的 PATCH 修复版，修复 Linux 端回归，并防止发布包内核心与客户端不同步。\n\n- **修复 Linux（KDE 原生）文件对话框所有目录显示为空**：便携包 `qt.conf` 锁定 Qt 插件路径，导致 KF6 KIO 找不到 `kf6/kio` 协议 worker，KDE 原生文件对话框能弹出但列表全空。现在程序启动时把系统 Qt 插件目录追加回 `libraryPaths`（随包路径优先、系统兜底），对话框可正常列出文件。\n- **修复 Linux「选择游戏启动文件」看不到文件**：可执行文件过滤器不再硬编码 `*.exe`，按平台使用「所有文件」。\n- **修复 Linux「本机接口失败 HTTP 404」**：发布包内 `fdr-core` 必须与 Qt 客户端同批同步构建。新增构建门禁，核心缺少 `/settings/launch` 等路由时直接拒绝打包，避免「新前端 + 旧核心」的坏包。\n- 随包离线基础目录维持 `20261210T181835Z`（与公开 `latest.json` 一致）。\n\n适用范围：Windows x64 与 Linux x86_64。更新模块未改动；Windows 提供基于 2.36.2 的文件级增量包，Linux 暂只发布整包。",
+  "published_at": "2026-12-11T01:57:55Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.2/FDR-2.36.2-windows-x64.zip",
-  "size": 71662592,
-  "sha256": "9ff2f7b5f97e61acefc66dfb108646b08f82acf9b70bd70fc00f1b1d2dce6a26",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.3/FDR-2.36.3-windows-x64.zip",
+  "size": 71663024,
+  "sha256": "6150729b31f9c13a88524c9f25969a4df408a8876960de285f4b6ac7caaa6984",
   "delta": {
     "schema": 1,
-    "from_version": "2.36.1",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.2/FDR-2.36.2-windows-x64-delta.zip",
-    "size": 23440474,
-    "sha256": "c5debb2670922f4641d153c333d33b055e82557775ba04f5414df3deaab2e1b4"
+    "from_version": "2.36.2",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.3/FDR-2.36.3-windows-x64-delta.zip",
+    "size": 22066236,
+    "sha256": "092d17febdcde264e382dcee55bce4e508393d4629aea9672a9f684fca55fdf9"
   }
 }
