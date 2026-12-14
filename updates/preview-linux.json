@@ -2,12 +2,12 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.36.7",
-  "notes": "# FDR 2.36.7\n\n`2.36.7` 为 `2.36.6` 的紧急回归修复版，修复 `2.36.6` 抽离 QML 共享逻辑时引入的三处界面运行时问题：\n\n## 修复内容\n\n- **游戏封面加载**：修复 `ApiImage.qml` 抽离到 `ApiImageLogic.js` 后漏掉 `load(force)` 转发方法导致全站游戏封面与推荐位无法加载（`ReferenceError: load is not defined` / `TypeError: Property 'load' ... is not a function`）的问题，并清理 `ApiImageLogic.js` 中多余的无效属性赋值。\n- **愿望单面板**：修复 `WishlistPane.qml` 与 `SoftWishlistPane.qml` 在重构后误引用不存在的 `urlInput` / `noteInput` 导致打开报错（`ReferenceError: urlInput is not defined`）的问题，统一使用 `inputField` 与 `app.submitWishlistInput`。\n- **本地存档导入面板**：修复 `LocalSavePane.qml` 误引用不存在的 `installation` 导致基础路径与存档来源列表无法加载的问题，并与 `SoftLocalSavePane.qml` 共享 `CommonPaneLogic.js` 中的 `localSaveLoad` 实现。\n\n## 随包基础目录\n\n- 随包离线基础目录：`20261214T021843Z`（7,465,981 字节，SHA-256 `4b748e747964105ee43081e82e184a115ea9ac60933af9d9959dc4c3702048a3`）。",
-  "published_at": "2026-12-14T12:51:37Z",
+  "version": "2.36.8",
+  "notes": "## FDR 2.36.8（Windows x64 & Linux x86_64 正式版）\n\n本版本为 `2.36.7` 的 PATCH 回归修复版，完整包含自 `v2.36.7` 以来的全部修复：\n\n- **下载任务列表**：修复 `TaskLogic.syncTasks` 角色名不匹配（`taskId` 改为 `itemId`）导致下载任务列表空白（`27fbbd0`）。\n- **传统皮肤启动动画**：恢复传统皮肤 `CartridgeLaunch` 游戏启动动画并保持淡雅皮肤无动画（`ea973c8`）。\n- **淡雅网络设置与详情标题回退**：修复 `NetworkLogic.openProxyEditorForTest` 在淡雅皮肤 `SoftNetworkPane.qml` 缺少 `customProxiesExpanded` 时的运行时异常，以及 `AppState.resolveGameName` 误引用 `state.gameDetails` 导致详情标题回退失效（`95f61e9`）。\n- **随包离线基础目录**：沿用 `20261214T021843Z`。\n\n### 校验摘要\n- `FDR-2.36.8-windows-x64.zip`: `71762639` 字节，SHA-256 `e2cfc97daa4c9fd690b63eb982661c246d4a84f8e9c8a5aa1f4aef665dd0fda8`\n- `FDR-2.36.8-windows-x64-delta.zip`（`from_version=2.36.7`）: `22160808` 字节，SHA-256 `535456089afcc89b4fc30cd4e1de1422a907685a5ee4a4d9dcebdf44bde521cd`\n- `FDR-2.36.8-linux-x86_64.zip`: `61739783` 字节，SHA-256 `3ba497221a63b021a7e15a61b347367c1359b0b572ddd625f64bd5caa592e54e`",
+  "published_at": "2026-12-14T13:26:00Z",
   "platform": "linux",
   "arch": "x86_64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.7/FDR-2.36.7-linux-x86_64.zip",
-  "size": 61739486,
-  "sha256": "bfcf553ceb88ee50f6d1a333be19c5dacfaefa4a9e360e96f4a657ec7dafd7a9"
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.8/FDR-2.36.8-linux-x86_64.zip",
+  "size": 61739783,
+  "sha256": "3ba497221a63b021a7e15a61b347367c1359b0b572ddd625f64bd5caa592e54e"
 }
