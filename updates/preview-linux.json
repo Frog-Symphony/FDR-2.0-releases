@@ -2,12 +2,12 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.36.5",
-  "notes": "# FDR 2.36.5 发行说明\n\nFDR 2.36.5 为 2.36.4 的 PATCH 修复版，修复在线目录更新漏算衍生排序列导致「最近更新」列表停滞的问题，并包含 2.36.4 以来合入的多项天翼云登录、下载启动互斥、个人库/愿望单与淡雅主题交互修复。\n\n## 目录更新与排序修复\n- **修复在线目录更新漏算 `recency_ts` 与 `is_r18`**：此前在线增量更新（`apply_delta`）与分片修复（`apply_integrity_repair`）写入 `games` 表时仅更新 `source_modified_at`，未同步更新衍生列 `recency_ts` 与 `is_r18`，导致新入库或刚更新的游戏在按「最近更新」排序时无法排到前列。现已在两条写入路径补齐计算与更新。\n- **已有本地库启动自愈**：核心数据库架构版本递增至 `6`，升级后首次启动会自动重算全部游戏的 `recency_ts` 与 `is_r18`，自愈历史库。\n\n## 天翼云登录与凭据修复\n- **扫码登录与二维码刷新修复**：择优凭据并保留回退候选，修复扫码登录无反应与二维码无法刷新的问题。\n\n## 下载安装与启动互斥优化\n- **按目录作用域互斥**：维护门改为按游戏目录作用域互斥，下载或安装游戏时不再阻塞其他游戏的正常启动。\n\n## 个人库、愿望单与淡雅主题优化\n- **个人库**：修复详情页设置启动文件在个人库内可靠打开管理工作台的问题。\n- **愿望单**：未收录条目单击改为确认框，并保留直接入口。\n- **淡雅主题**：收敛游戏卡片与列表行的悬停来源，简化搜索框并去除低频筛选组件，同步调整样式与交互细节。\n\n## Linux 兼容层能力扩展（源码已合入）\n- **逐游戏 Proton 与语言覆盖**：个人库兼容性设置支持逐游戏覆盖 Proton 工具与语言，并修复打开设置时回显最新实例覆盖。\n\n---\n\n- **随包离线基础目录**：同步更新至 `20261213T101822Z`（与公开 `latest.json` 一致）。\n- **适用范围**：Windows x64（提供基于 2.36.4 的文件级增量包）与 Linux x86_64（整包）。\n",
-  "published_at": "2026-12-13T16:33:03Z",
+  "version": "2.36.6",
+  "notes": "# FDR 2.36.6 发行说明\n\nFDR 2.36.6 为 2.36.5 的 PATCH 修订版，Windows x64 与 Linux x86_64 版本一致，非预发布。本版完成 QML 共享逻辑抽离与全皮肤一致性收口，传统皮肤接入 Markdown 更新日志渲染，并改进游戏启动项自动识别。\n\n## QML 共享逻辑抽离与皮肤一致性\n- **共享逻辑抽离**：新增 `NetworkLogic.js`、`LibraryLogic.js`、`GameDetailLogic.js`、`TaskLogic.js`、`CloudBackupLogic.js`、`ApiImageLogic.js`、`CatalogLogic.js`、`CommonPaneLogic.js`、`DialogsLogic.js`、`SettingsLogic.js`，传统四皮肤与淡雅双皮肤共用同一套业务逻辑，消除双份重复代码。\n- **收口淡雅皮肤独占功能**：启动中状态、游戏缓存失效、新增代理线路等改为全皮肤共享；传统皮肤个人库「概览与快捷方式」补上「删除游戏文件」按钮并修正「打开安装目录」的可用性判断；统一全皮肤游戏启动流程并清理 `SoftAppDialogs` 残留逻辑。\n- **皮肤一致性门禁**：新增 `tools/check_qml_skin_parity.py` 并接入 `desktop/qt/build.ps1` 与 `desktop/qt/build-linux.sh`，构建前自动拦截传统皮肤与淡雅皮肤的双份业务逻辑。\n- **清理重复 JS import**：移除 `BackupPane`、`CloudSavePane` 中重复的 import 语句。\n\n## 更新日志渲染\n- 抽取共享 `ReleaseNotesView.qml`，传统皮肤更新页接入 Markdown 更新日志渲染（标题、列表、代码块、链接等）。\n\n## 游戏启动项自动识别\n- `core/src/library.rs` 的启动项自动识别：标题不匹配时支持取最浅层唯一可执行文件；新增中文语言目录（简体中文优先于繁体中文）可执行文件的选择。\n\n---\n\n- **随包离线基础目录**：滚动至 `20261214T021843Z`（7,465,981 字节，SHA-256 `4b748e747964105ee43081e82e184a115ea9ac60933af9d9959dc4c3702048a3`），与线上 `latest.json` 一致。\n- **适用范围**：Windows x64（提供基于 2.36.5 的文件级增量包）与 Linux x86_64（整包）。",
+  "published_at": "2026-12-14T10:12:23Z",
   "platform": "linux",
   "arch": "x86_64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.5/FDR-2.36.5-linux-x86_64.zip",
-  "size": 61759231,
-  "sha256": "1e8ea050125f576da14a49bc4833af45d075a4b516cecdf6507b7b02c07faa20"
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.6/FDR-2.36.6-linux-x86_64.zip",
+  "size": 57267426,
+  "sha256": "04b5971c6f8d06f16f529e53c000eb99955d5f7b1de1ee06adc62d5429b850eb"
 }
