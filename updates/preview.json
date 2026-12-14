@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.36.6",
-  "notes": "# FDR 2.36.6 发行说明\n\nFDR 2.36.6 为 2.36.5 的 PATCH 修订版，Windows x64 与 Linux x86_64 版本一致，非预发布。本版完成 QML 共享逻辑抽离与全皮肤一致性收口，传统皮肤接入 Markdown 更新日志渲染，并改进游戏启动项自动识别。\n\n## QML 共享逻辑抽离与皮肤一致性\n- **共享逻辑抽离**：新增 `NetworkLogic.js`、`LibraryLogic.js`、`GameDetailLogic.js`、`TaskLogic.js`、`CloudBackupLogic.js`、`ApiImageLogic.js`、`CatalogLogic.js`、`CommonPaneLogic.js`、`DialogsLogic.js`、`SettingsLogic.js`，传统四皮肤与淡雅双皮肤共用同一套业务逻辑，消除双份重复代码。\n- **收口淡雅皮肤独占功能**：启动中状态、游戏缓存失效、新增代理线路等改为全皮肤共享；传统皮肤个人库「概览与快捷方式」补上「删除游戏文件」按钮并修正「打开安装目录」的可用性判断；统一全皮肤游戏启动流程并清理 `SoftAppDialogs` 残留逻辑。\n- **皮肤一致性门禁**：新增 `tools/check_qml_skin_parity.py` 并接入 `desktop/qt/build.ps1` 与 `desktop/qt/build-linux.sh`，构建前自动拦截传统皮肤与淡雅皮肤的双份业务逻辑。\n- **清理重复 JS import**：移除 `BackupPane`、`CloudSavePane` 中重复的 import 语句。\n\n## 更新日志渲染\n- 抽取共享 `ReleaseNotesView.qml`，传统皮肤更新页接入 Markdown 更新日志渲染（标题、列表、代码块、链接等）。\n\n## 游戏启动项自动识别\n- `core/src/library.rs` 的启动项自动识别：标题不匹配时支持取最浅层唯一可执行文件；新增中文语言目录（简体中文优先于繁体中文）可执行文件的选择。\n\n---\n\n- **随包离线基础目录**：滚动至 `20261214T021843Z`（7,465,981 字节，SHA-256 `4b748e747964105ee43081e82e184a115ea9ac60933af9d9959dc4c3702048a3`），与线上 `latest.json` 一致。\n- **适用范围**：Windows x64（提供基于 2.36.5 的文件级增量包）与 Linux x86_64（整包）。",
-  "published_at": "2026-12-14T10:12:23Z",
+  "version": "2.36.7",
+  "notes": "# FDR 2.36.7\n\n`2.36.7` 为 `2.36.6` 的紧急回归修复版，修复 `2.36.6` 抽离 QML 共享逻辑时引入的三处界面运行时问题：\n\n## 修复内容\n\n- **游戏封面加载**：修复 `ApiImage.qml` 抽离到 `ApiImageLogic.js` 后漏掉 `load(force)` 转发方法导致全站游戏封面与推荐位无法加载（`ReferenceError: load is not defined` / `TypeError: Property 'load' ... is not a function`）的问题，并清理 `ApiImageLogic.js` 中多余的无效属性赋值。\n- **愿望单面板**：修复 `WishlistPane.qml` 与 `SoftWishlistPane.qml` 在重构后误引用不存在的 `urlInput` / `noteInput` 导致打开报错（`ReferenceError: urlInput is not defined`）的问题，统一使用 `inputField` 与 `app.submitWishlistInput`。\n- **本地存档导入面板**：修复 `LocalSavePane.qml` 误引用不存在的 `installation` 导致基础路径与存档来源列表无法加载的问题，并与 `SoftLocalSavePane.qml` 共享 `CommonPaneLogic.js` 中的 `localSaveLoad` 实现。\n\n## 随包基础目录\n\n- 随包离线基础目录：`20261214T021843Z`（7,465,981 字节，SHA-256 `4b748e747964105ee43081e82e184a115ea9ac60933af9d9959dc4c3702048a3`）。",
+  "published_at": "2026-12-14T12:51:05Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.6/FDR-2.36.6-windows-x64.zip",
-  "size": 71763462,
-  "sha256": "cafab63e765ed35092857d4453cef53c29352c1f9f92e8c603ff9576bc9eefe2",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.7/FDR-2.36.7-windows-x64.zip",
+  "size": 71762997,
+  "sha256": "9c3375be555226f2b91b218d7ebf32a09c3e0e76fc6b9db50609cd8664411e85",
   "delta": {
     "schema": 1,
-    "from_version": "2.36.5",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.6/FDR-2.36.6-windows-x64-delta.zip",
-    "size": 23541552,
-    "sha256": "dc1faf345a29881feadf7bb25a06e176cb620f22317a0eaa754dabcbc30e67e6"
+    "from_version": "2.36.6",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.7/FDR-2.36.7-windows-x64-delta.zip",
+    "size": 22161163,
+    "sha256": "4f2e9ffe3843ec8683090a598d70423432888b6adff24e2e07df1f6d70266ada"
   }
 }
