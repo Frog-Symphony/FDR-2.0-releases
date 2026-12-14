@@ -12,22 +12,9 @@
   "sha256": "e2cfc97daa4c9fd690b63eb982661c246d4a84f8e9c8a5aa1f4aef665dd0fda8",
   "delta": {
     "schema": 1,
-    "channel": "native-qt-experiment",
-    "client_architecture": "native-qt",
-    "version": "2.36.8",
-    "notes": "客户端增量更新",
-    "published_at": "2026-12-14T13:19:07Z",
-    "platform": "win32",
-    "arch": "x64",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.8/FDR-2.36.8-windows-x64.zip",
-    "size": 71762639,
-    "sha256": "e2cfc97daa4c9fd690b63eb982661c246d4a84f8e9c8a5aa1f4aef665dd0fda8",
-    "delta": {
-      "schema": 1,
-      "from_version": "2.36.7",
-      "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.8/FDR-2.36.8-windows-x64-delta.zip",
-      "size": 22160808,
-      "sha256": "535456089afcc89b4fc30cd4e1de1422a907685a5ee4a4d9dcebdf44bde521cd"
-    }
+    "from_version": "2.36.7",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.36.8/FDR-2.36.8-windows-x64-delta.zip",
+    "size": 22160808,
+    "sha256": "535456089afcc89b4fc30cd4e1de1422a907685a5ee4a4d9dcebdf44bde521cd"
   }
 }
