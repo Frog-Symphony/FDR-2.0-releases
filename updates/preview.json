@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.37.0",
-  "notes": "# FDR 2.37.0 发行说明\n\nFDR 2.37.0 为 2.36.8 的 MINOR 版本，Windows x64 与 Linux x86_64 版本一致，非预发布。本版把经典外观升级为「浅色档案 / 深色座舱」双极性皮肤体系，新增复古未来媒介动效，并修复搜索后无法回到全部游戏主页、游戏更新来源清理误判两处缺陷。\n\n## 皮肤体系调整（破坏性变更，请先阅读）\n\n自 2.37.0 起，客户端受支持的皮肤由 6 套收敛为 4 套：\n\n| 皮肤 ID | 显示名 | 说明 |\n| --- | --- | --- |\n| `classic` | 经典外观 | 复古未来 · 浅色档案（默认） |\n| `classic-dark` | 经典深色 | 复古未来 · 深色座舱（本版新增） |\n| `soft` | 淡雅浅色 | 纯白平面 · 克制留白 |\n| `soft-dark` | 淡雅深色 | 护眼炭灰 · 鼠尾草青 |\n\n**移除的皮肤**：千禧（`millennium`）、黑客（`marathon`）、PC-98（`pc98`）三套传统皮肤不再提供。\n\n**迁移办法**：无需手工操作。客户端启动读取到已移除的皮肤 ID 时会自动回退到 `classic`，其余设置、个人库、下载任务与云存档数据不受影响。若曾通过备份或脚本固定上述皮肤 ID，请改为上表四个受支持 ID。\n\n## 经典外观双极性皮肤升级\n\n- **浅色档案**：米黄外壳、纸质留白与砖红强调色，重新编排侧栏、顶栏与面板层级，保持长时阅读的纸面观感。\n- **深色座舱**：同结构的深色版本，深底、低亮描边与琥珀高光，面向夜间与暗环境使用；Windows 标题栏同步切换为深色。\n- **卡带与光盘盒**：`ClassicCartridge` 改为 Canvas 绘制的 45° 斜切外壳、两侧卡扣凹槽与斜切防滑纹，浅深两版各自持有独立配色；个人库与目录推荐位同步接入。\n- **复古未来媒介动效**：新增推荐位「SEC-01 // 随机推荐」斜切标签、聚焦卡带四角琥珀定位角标、`MediaBay` 光盘盒与 `TactileViewSwitch` 触感切换动画；全部动效跟随「减少动态效果」设置关闭。\n\n## 修复\n\n- **搜索后无法回到全部游戏主页**：搜索或筛选状态下重复进入目录页时，`AppState.navigate` 现会重置筛选并回到主页；顶栏面包屑父级与「清除筛选」入口改为可点击，个人库更新列表与愿望单页签同样可经面包屑返回上级（`AppState.qml`、`TopNavBar.qml`、`CatalogPane.qml`、`CommandPalette.qml`）。\n- **游戏更新来源清理误判**：清理解压来源时不再与全部已登记数据根比对，只校验当前数据目录与设置中的下载目录；命中时拒绝清理并给出明确原因，避免误删其他实例或下载目录（`core/src/install_update/source/cleanup.rs`、`root_registry.rs`、`transaction.rs`，含回归用例）。\n\n## 随包离线基础目录\n\n滚动至 `20261216T021813Z`（7,477,171 字节，SHA-256 `a168bf6f2d679af62b104bbe760fb333dab947ae7450fba095f3982bd88c41b2`，3,611 款游戏），与公开 `latest.json` 一致。\n\n## 升级说明\n\n更新器与安装／回退协议未改动，2.36.8 客户端可直接增量升级；更早版本使用整包升级。Linux 客户端读取 `updates/preview-linux.json`，Windows 客户端读取 `updates/preview.json`。",
-  "published_at": "2026-12-16T09:26:52Z",
+  "version": "2.37.1",
+  "notes": "# FDR 2.37.1 发行说明\n\nFDR 2.37.1 为 2.37.0 的 PATCH 版本，Windows x64 与 Linux x86_64 版本一致，非预发布。本版修复淡雅浅色／淡雅深色皮肤在游戏目录页顶部缺失「全部／我的收藏」切换标签的回归。\n\n## 修复\n\n- **淡雅目录页顶部切换标签缺失**：2.37.0 收敛皮肤体系时，淡雅皮肤目录页顶部工具栏只剩搜索与筛选，缺少「全部 / 我的收藏」分段切换。现在 `SoftCatalogPane.qml` 在搜索工具栏上方恢复该切换标签，复用共享的 `SoftViewSwitch` 组件（下划线样式、84 像素段宽、34 像素高），并接入与其他皮肤一致的 `app.navigate(\"catalog\" | \"favorites\")` 导航与无障碍名称「全部游戏 / 我的收藏」。经典外观（`classic`）与经典深色（`classic-dark`）的顶栏面包屑与切换入口保持不变。\n\n## 兼容性\n\n- 无破坏性变更：皮肤 ID、设置项、个人库、下载任务与云存档数据结构均未改动，更新器与安装／回退协议未改动，2.37.0 客户端可直接增量升级。\n- 随包离线基础目录沿用 `20261216T021813Z`（7,477,171 字节，SHA-256 `a168bf6f2d679af62b104bbe760fb333dab947ae7450fba095f3982bd88c41b2`，3,611 款游戏），与公开 `latest.json` 一致，本轮未滚动。",
+  "published_at": "2026-12-16T10:19:36Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.37.0/FDR-2.37.0-windows-x64.zip",
-  "size": 71823846,
-  "sha256": "ceb0a562a31c7e4a3bdb2f53ec74f6325aa3d725046c530b23f94992c09d33ea",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.37.1/FDR-2.37.1-windows-x64.zip",
+  "size": 71849140,
+  "sha256": "9774b252dfe55c3b181cceada53ba19aa09e77a6c7a7ff0aec5fddaa217a2da9",
   "delta": {
     "schema": 1,
-    "from_version": "2.36.8",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.37.0/FDR-2.37.0-windows-x64-delta.zip",
-    "size": 25674948,
-    "sha256": "5c9128c5d6e7e73cdc0123b5834b040983a7358bb5670f506fea09cf8320cb52"
+    "from_version": "2.37.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.37.1/FDR-2.37.1-windows-x64-delta.zip",
+    "size": 22245066,
+    "sha256": "8bedaee4c3f9ff4b05d92f2435ddbc96a328dae859c970c5abaed4ca531e2dfc"
   }
 }
