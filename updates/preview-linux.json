@@ -2,12 +2,12 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.37.1",
-  "notes": "# FDR 2.37.1 发行说明\n\nFDR 2.37.1 为 2.37.0 的 PATCH 版本，Windows x64 与 Linux x86_64 版本一致，非预发布。本版修复淡雅浅色／淡雅深色皮肤在游戏目录页顶部缺失「全部／我的收藏」切换标签的回归。\n\n## 修复\n\n- **淡雅目录页顶部切换标签缺失**：2.37.0 收敛皮肤体系时，淡雅皮肤目录页顶部工具栏只剩搜索与筛选，缺少「全部 / 我的收藏」分段切换。现在 `SoftCatalogPane.qml` 在搜索工具栏上方恢复该切换标签，复用共享的 `SoftViewSwitch` 组件（下划线样式、84 像素段宽、34 像素高），并接入与其他皮肤一致的 `app.navigate(\"catalog\" | \"favorites\")` 导航与无障碍名称「全部游戏 / 我的收藏」。经典外观（`classic`）与经典深色（`classic-dark`）的顶栏面包屑与切换入口保持不变。\n\n## 兼容性\n\n- 无破坏性变更：皮肤 ID、设置项、个人库、下载任务与云存档数据结构均未改动，更新器与安装／回退协议未改动，2.37.0 客户端可直接增量升级。\n- 随包离线基础目录沿用 `20261216T021813Z`（7,477,171 字节，SHA-256 `a168bf6f2d679af62b104bbe760fb333dab947ae7450fba095f3982bd88c41b2`，3,611 款游戏），与公开 `latest.json` 一致，本轮未滚动。",
-  "published_at": "2026-12-16T10:29:58Z",
+  "version": "2.38.0",
+  "notes": "# FDR 2.38.0 发行说明\n\nFDR 2.38.0 为 2.37.1 之后的正式版本，Windows x64 与 Linux x86_64 版本一致，非预发布。本版集中在经典外观（`classic` / `classic-dark`）的呈现层精修与缺陷修复，并随包滚动到最新公开游戏目录。\n\n## 修复\n\n- **经典皮肤视图切换图标黑底黑字**：`RetroIcon.qml` 在经典外观下仍走 `qrc:/assets/icons/` 单色 SVG 路径，导致选中态图标与深色底同色而不可见。现在经典外观与深色皮肤一致改走 `image://icon/` 着色提供器，`TactileViewSwitch.qml` 同步修正选中态的 `tone`，图标在浅色档案与深色座舱两种极性下均清晰可辨。\n- **卡带 Canvas 裁切渲染错误**：`ClassicCartridge.qml` 与 `CatalogShowcase.qml` 修正 Canvas 绘制区域的裁切与重绘边界，消除卡带封面在缩放、滚动与视图切换时的错位与残影。\n- **侧边栏未选中项字体回退**：`SidebarNavItem.qml` 未选中项原使用 `Font.Medium`，在缺少 Medium 字重的系统上触发字体回退并造成字宽跳动；现统一为 `Font.Normal`，并取消经典外观的额外字距，侧边栏在全部皮肤下保持同一字体族与稳定排版。\n- **清理 PLAYZIP 前缀残留**：移除卡带与展示区中遗留的内部来源前缀显示。\n\n## 优化\n\n- **经典皮肤矢量锐度与面板层次**：`RetroSurface.qml`、`Theme.qml` 提升矢量超采样倍率、调整面板描边与微阴影层次、统一经典外观的字重与字距取值，改善高分屏下的描边糊边与面板\"发灰\"观感。\n- **侧边栏与目录卡片细节**：精修侧边栏字重与选中态对比度、页面等宽上标、目录卡片取景准星与边框层次。\n- **构建提速（不影响用户可见行为）**：`desktop/qt/build.ps1` 增加 Rust 源码签名跳过、`.tools/qt-deploy-cache` Qt 运行库共享缓存与 MinGW 链接兜底，缩短发布构建耗时并提高重复构建稳定性。\n\n## 随包离线基础目录\n\n- 滚动到公开 `latest.json` 的 `20261216T101924Z`：7,482,442 字节，SHA-256 `3ce71c29e0e661b14e57aafc3131d948727b24ffe46a976b41eb2fa297a11dee`，3,614 款游戏（上一版 `20261216T021813Z` 为 3,611 款）。字节数、SHA-256 与快照内版本一致性均已校验。\n\n## 兼容性\n\n- 无破坏性变更：皮肤 ID、设置项、个人库、下载任务与云存档数据结构均未改动，更新器与安装／回退协议未改动，2.37.1 客户端可直接增量升级。\n- 经典外观与淡雅系列仍按共享功能层 + 各自呈现层维护；本版未新增功能入口，也未改动淡雅系列界面结构。\n\n## 校验范围\n\n- Windows x64：便携 ZIP 全量 CRC 通过（1,355 条目），解压后 `--runtime-root` 隔离启动 12 秒存活，`healthy.json` 报 `version=2.38.0`、`client_architecture=native-qt`。\n- Linux x86_64：按 ELF `DT_NEEDED` 闭包收集 20 个 Qt 运行库（1,695 条目），`ldd` 无缺失，offscreen 隔离启动 12 秒存活且 `healthy.json` 报 `version=2.38.0`。\n- 构建前 `tools/check_qml_skin_parity.py` 0 违规、`qmllint` 0 错误 0 警告。\n- 未验收范围：Linux 包未在完全无系统 Qt 的干净环境做安装级启动，也未在真实图形桌面完成交互全流程；Windows 未做交互全流程与旧版完整升级／回退矩阵（更新器未改动，按轻量升级验收）。",
+  "published_at": "2026-12-16T13:02:25Z",
   "platform": "linux",
   "arch": "x86_64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.37.1/FDR-2.37.1-linux-x86_64.zip",
-  "size": 57353891,
-  "sha256": "3478dc133c63e4b577c5bff5b582fbfb4676f3cc5b9fa7474c2387b4ffd00fa2"
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.38.0/FDR-2.38.0-linux-x86_64.zip",
+  "size": 57395108,
+  "sha256": "95a2d791d69a3423a47be5551dc41db4caf0bea0d4f4c368f8349a4b648639cd"
 }
