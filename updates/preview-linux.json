@@ -2,12 +2,12 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.38.0",
-  "notes": "# FDR 2.38.0 发行说明\n\nFDR 2.38.0 为 2.37.1 之后的正式版本，Windows x64 与 Linux x86_64 版本一致，非预发布。本版集中在经典外观（`classic` / `classic-dark`）的呈现层精修与缺陷修复，并随包滚动到最新公开游戏目录。\n\n## 修复\n\n- **经典皮肤视图切换图标黑底黑字**：`RetroIcon.qml` 在经典外观下仍走 `qrc:/assets/icons/` 单色 SVG 路径，导致选中态图标与深色底同色而不可见。现在经典外观与深色皮肤一致改走 `image://icon/` 着色提供器，`TactileViewSwitch.qml` 同步修正选中态的 `tone`，图标在浅色档案与深色座舱两种极性下均清晰可辨。\n- **卡带 Canvas 裁切渲染错误**：`ClassicCartridge.qml` 与 `CatalogShowcase.qml` 修正 Canvas 绘制区域的裁切与重绘边界，消除卡带封面在缩放、滚动与视图切换时的错位与残影。\n- **侧边栏未选中项字体回退**：`SidebarNavItem.qml` 未选中项原使用 `Font.Medium`，在缺少 Medium 字重的系统上触发字体回退并造成字宽跳动；现统一为 `Font.Normal`，并取消经典外观的额外字距，侧边栏在全部皮肤下保持同一字体族与稳定排版。\n- **清理 PLAYZIP 前缀残留**：移除卡带与展示区中遗留的内部来源前缀显示。\n\n## 优化\n\n- **经典皮肤矢量锐度与面板层次**：`RetroSurface.qml`、`Theme.qml` 提升矢量超采样倍率、调整面板描边与微阴影层次、统一经典外观的字重与字距取值，改善高分屏下的描边糊边与面板\"发灰\"观感。\n- **侧边栏与目录卡片细节**：精修侧边栏字重与选中态对比度、页面等宽上标、目录卡片取景准星与边框层次。\n- **构建提速（不影响用户可见行为）**：`desktop/qt/build.ps1` 增加 Rust 源码签名跳过、`.tools/qt-deploy-cache` Qt 运行库共享缓存与 MinGW 链接兜底，缩短发布构建耗时并提高重复构建稳定性。\n\n## 随包离线基础目录\n\n- 滚动到公开 `latest.json` 的 `20261216T101924Z`：7,482,442 字节，SHA-256 `3ce71c29e0e661b14e57aafc3131d948727b24ffe46a976b41eb2fa297a11dee`，3,614 款游戏（上一版 `20261216T021813Z` 为 3,611 款）。字节数、SHA-256 与快照内版本一致性均已校验。\n\n## 兼容性\n\n- 无破坏性变更：皮肤 ID、设置项、个人库、下载任务与云存档数据结构均未改动，更新器与安装／回退协议未改动，2.37.1 客户端可直接增量升级。\n- 经典外观与淡雅系列仍按共享功能层 + 各自呈现层维护；本版未新增功能入口，也未改动淡雅系列界面结构。\n\n## 校验范围\n\n- Windows x64：便携 ZIP 全量 CRC 通过（1,355 条目），解压后 `--runtime-root` 隔离启动 12 秒存活，`healthy.json` 报 `version=2.38.0`、`client_architecture=native-qt`。\n- Linux x86_64：按 ELF `DT_NEEDED` 闭包收集 20 个 Qt 运行库（1,695 条目），`ldd` 无缺失，offscreen 隔离启动 12 秒存活且 `healthy.json` 报 `version=2.38.0`。\n- 构建前 `tools/check_qml_skin_parity.py` 0 违规、`qmllint` 0 错误 0 警告。\n- 未验收范围：Linux 包未在完全无系统 Qt 的干净环境做安装级启动，也未在真实图形桌面完成交互全流程；Windows 未做交互全流程与旧版完整升级／回退矩阵（更新器未改动，按轻量升级验收）。",
-  "published_at": "2026-12-16T13:02:25Z",
+  "version": "2.39.0",
+  "notes": "## FDR 2.39.0\n\n### 版本级别判定\n\n本次为 `2.38.0` 之后的 **MINOR** 版本（PATCH 归零）。判定依据：`v2.38.0..HEAD` 区间共 10 个提交，其中 `a56330d feat(qt): 深色模式同步切换左上角 Logo 与任务栏图标` 属于向后兼容的新增功能／能力扩展，按 `AGENTS.md`「同一轮多类变更按最高级别滚动」规则取最高级别，故由 `2.38.0` 滚动至 `2.39.0`，而非 PATCH。本次未涉及破坏性变更，主版本保持 `2`。\n\n### 新增\n\n- 深色模式同步切换左上角 Logo 与任务栏／窗口图标：新增 `FDR-classic-dark` 与 `FDR-soft-dark` 图标资源，`Theme.qml` 与 `main.cpp` 在 `classic-dark`、`soft-dark` 皮肤下同步应用深色图标，浅色皮肤保持原图标不变。\n\n### 修复\n\n- 消除更新过程中误报的「恢复」横幅：更新进行中不再弹出误导性的回退提示。\n- 支持启动时自动清理历史旧包：启动阶段清理已失效的历史更新包，减少磁盘残留。\n- 修复游戏详情页翻译为中文后封面图片不显示的问题：新增共享 `GameDetailLogic.js` 封面回退逻辑，`GameDetail.qml` 与 `SoftGameDetail.qml` 均接入共享实现。\n- 优化游戏详情页鼠标滚轮垂直滚动，并为连续滚动加入加速，长页面浏览更顺畅（共享逻辑，覆盖全部皮肤）。\n- 移除淡雅目录顶部会导致布局跳动的加载状态行。\n- 修复淡雅愿望单卡片关闭按钮悬停闪烁。\n\n### 测试与内部改动\n\n- 修正 `install_update` 清理单元测试的 `game_id` 外键引用与 Fixture 字段引用。\n- 修复清理单元测试的表字段与平台条件编译，修复活跃操作过滤单元测试。\n\n### 随包内容\n\n- 随包离线基础目录：`20261216T181904Z`（3614 款游戏）。发布前读取公开 Pages `latest.json`，线上目录版本新于本地 `catalog/base.json`，已下载完整快照并按字节数、SHA-256 与快照内 `version` 一致性校验通过后滚动为本机随包基础目录。\n\n### 说明\n\n- 更新器、安装重启与回退协议未改动，本次按 `AGENTS.md` 的轻量升级验收执行：新包解压启动与健康状态、公开包大小／摘要／CRC、更新清单生效以及版本／标签／资源一致性。\n- Windows x64 与 Linux x86_64 同步发布，含 Windows x64 文件级增量包（基准 `2.38.0`）。\n- Linux 实机可见启动仍未在本轮验收，仅做 offscreen 存活与运行库依赖校验。",
+  "published_at": "2026-12-17T02:01:51Z",
   "platform": "linux",
   "arch": "x86_64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.38.0/FDR-2.38.0-linux-x86_64.zip",
-  "size": 57395108,
-  "sha256": "95a2d791d69a3423a47be5551dc41db4caf0bea0d4f4c368f8349a4b648639cd"
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.39.0/FDR-2.39.0-linux-x86_64.zip",
+  "size": 57455709,
+  "sha256": "f76abe71ed1506104abb8b79661f3aae584d564691ad4f3439aa6100532a0ad6"
 }
