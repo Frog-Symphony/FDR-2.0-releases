@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.40.2",
-  "notes": "本次更新修复个人库中游戏图标为空白时未显示封面，以及 R18+ 与「已通关」状态徽标在不同视图中位置不一致的问题。\n\n- **空白程序图标回退封面**：当启动文件的程序图标为空白、损坏或无法读取时，个人库图标与列表模式会自动改为显示游戏封面，不再出现空白缩略图。\n- **状态徽标位置统一**：R18+ 徽标固定显示在封面或卡片顶部，已通关徽标固定显示在封面或卡片底部，不再因另一徽标是否存在而上下移动；目录卡片新增已通关徽标并让下载／更新状态避让 R18+ 徽标；经典皮肤卡带视图的 R18+ 与已通关徽标显示在卡带图形与游戏标题之间，不遮挡卡带画面。\n- **随包离线游戏目录**：保持 20261220T181729Z（3,629 款游戏，15 个来源分类）。",
-  "published_at": "2026-12-21T09:43:45Z",
+  "version": "2.41.0",
+  "notes": "本次更新为经典明暗双主题带来全新视觉风格与性能改进，新增解压与更新安装全过程的实时进度显示，并优化搜索筛选体验与部分游戏信息识别。\n\n- **经典明暗主题视觉升级**：经典浅色与经典深色主题焕新整体视觉、界面层次与动效，并改进界面流畅度；淡雅主题保持原有外观。\n- **安装与更新实时进度**：游戏解压与更新安装过程现在提供实时进度显示，可清楚看到当前处理阶段与进度。\n- **搜索与筛选体验**：统一搜索清空行为，避免已隐藏的筛选条件继续影响结果；优化淡雅主题搜索、筛选与视图切换体验，并恢复筛选空状态的居中布局与已通关标记显示。\n- **游戏信息修复**：改进部分游戏语种信息识别与详情联动，减少语种识别不准的情况。\n- **随包离线游戏目录**：更新至 20261222T181727Z（3,632 款游戏，15 个来源分类）。",
+  "published_at": "2026-12-23T05:35:59Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.40.2/FDR-2.40.2-windows-x64.zip",
-  "size": 73235223,
-  "sha256": "4632e9d957df79cd3d667979e675c074a48af958591664783313694b5925bf27",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.41.0/FDR-2.41.0-windows-x64.zip",
+  "size": 73530825,
+  "sha256": "278d7e6119dbc156c81b58582d9bab696ba453e17bf3594ad4cf3bfd8d622a5b",
   "delta": {
     "schema": 1,
-    "from_version": "2.40.1",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.40.2/FDR-2.40.2-windows-x64-delta.zip",
-    "size": 23623284,
-    "sha256": "2a2c4521a3ce3b57d98c816dc20a568762ab4a963d16d76d9383492bb7201a42"
+    "from_version": "2.40.2",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.41.0/FDR-2.41.0-windows-x64-delta.zip",
+    "size": 25308679,
+    "sha256": "f5fda14b94b33b50ce4801e6552d20621b4ad77f36d76cdd94b2d8b72090d3aa"
   }
 }
