@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.41.0",
-  "notes": "本次更新为经典明暗双主题带来全新视觉风格与性能改进，新增解压与更新安装全过程的实时进度显示，并优化搜索筛选体验与部分游戏信息识别。\n\n- **经典明暗主题视觉升级**：经典浅色与经典深色主题焕新整体视觉、界面层次与动效，并改进界面流畅度；淡雅主题保持原有外观。\n- **安装与更新实时进度**：游戏解压与更新安装过程现在提供实时进度显示，可清楚看到当前处理阶段与进度。\n- **搜索与筛选体验**：统一搜索清空行为，避免已隐藏的筛选条件继续影响结果；优化淡雅主题搜索、筛选与视图切换体验，并恢复筛选空状态的居中布局与已通关标记显示。\n- **游戏信息修复**：改进部分游戏语种信息识别与详情联动，减少语种识别不准的情况。\n- **随包离线游戏目录**：更新至 20261222T181727Z（3,632 款游戏，15 个来源分类）。",
-  "published_at": "2026-12-23T05:35:59Z",
+  "version": "2.41.1",
+  "notes": "本次更新带来以下改进：\n\n- 修复后台检查更新时可能阻塞其他游戏下载入队的问题，多个任务排队下载更顺畅。\n- 淡雅主题补齐高级筛选入口，四套皮肤现在共享筛选条件、页签状态与偏好，切换皮肤后筛选与浏览状态保持一致。\n- 修复经典皮肤目录网格中原文行的占位显示问题。\n- 移除经典皮肤启动动画中的不透明背景面板，启动画面更干净。\n- 随包离线游戏目录更新至 3,635 款游戏、15 个来源分类。",
+  "published_at": "2026-12-24T10:01:37Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.41.0/FDR-2.41.0-windows-x64.zip",
-  "size": 73530825,
-  "sha256": "278d7e6119dbc156c81b58582d9bab696ba453e17bf3594ad4cf3bfd8d622a5b",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.41.1/FDR-2.41.1-windows-x64.zip",
+  "size": 73523175,
+  "sha256": "b94803de877bc6817c725fa2639c51e764901b6d76e24660b03bfd27bb8cd8a9",
   "delta": {
     "schema": 1,
-    "from_version": "2.40.2",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.41.0/FDR-2.41.0-windows-x64-delta.zip",
-    "size": 25308679,
-    "sha256": "f5fda14b94b33b50ce4801e6552d20621b4ad77f36d76cdd94b2d8b72090d3aa"
+    "from_version": "2.41.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.41.1/FDR-2.41.1-windows-x64-delta.zip",
+    "size": 25301031,
+    "sha256": "557881f311bb959936fc87ce6134290788f632a8c6495485bacb8a6eb10e2f1d"
   }
 }
