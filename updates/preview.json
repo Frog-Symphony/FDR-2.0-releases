@@ -2,19 +2,19 @@
   "schema": 1,
   "channel": "native-qt-experiment",
   "client_architecture": "native-qt",
-  "version": "2.42.0",
-  "notes": "本次更新带来以下改进：\n\n- 新增 Steam 游戏详情与愿望单主页内置加速，搭配双国内图片加速节点，显著提升直连环境下封面、实机截图与详情图文的加载速度。\n- 优化游戏详情加载体验：并发获取详情内容，网络较差时优先快速展示离线详情，并在后台静默补全完整图文。\n- 优化重负载解压与更新安装效率，大幅缩短大量小文件的解压耗时，并改善下载与界面响应流畅度。\n- 精简界面主题，移除旧版淡雅主题（保留经典浅色与经典深色两套主题）；原使用淡雅主题的用户升级后会自动切换为经典主题，个人游戏库、下载任务、设置与云存档数据不受影响。\n- 修复部分通关时间记录在统计中的解析异常，并进一步精简 Linux 客户端安装包体积。\n- 随包离线游戏目录更新至 3,639 款游戏、15 个来源分类。",
-  "published_at": "2026-12-25T08:33:17Z",
+  "version": "2.42.1",
+  "notes": "本次更新带来以下改进：\n\n- 新增平滑滚轮滚动，浏览游戏目录与详情页时滚动更跟手、过渡更顺畅。\n- 优化界面渲染与卡片复用机制，修复部分场景下起步掉帧与悬停渲染叠加问题，整体操作更流畅。\n- 随包离线游戏目录维持 3,639 款游戏、15 个来源分类。",
+  "published_at": "2026-12-25T15:48:49Z",
   "platform": "win32",
   "arch": "x64",
-  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.42.0/FDR-2.42.0-windows-x64.zip",
-  "size": 71105809,
-  "sha256": "edc53fdfd59bd22c331baf873016fc06c2ccc52ebb2be9ec463958e7c1fed0b5",
+  "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.42.1/FDR-2.42.1-windows-x64.zip",
+  "size": 71120499,
+  "sha256": "05bccc16cf41c004d18b4b00ef0f3ead97914025f0843581fa8bd87210844db5",
   "delta": {
     "schema": 1,
-    "from_version": "2.41.1",
-    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.42.0/FDR-2.42.0-windows-x64-delta.zip",
-    "size": 22883675,
-    "sha256": "b882f90fc147a1d415b866b8b90dc0bb8305d95f3fb854a44b6c59e706da81a2"
+    "from_version": "2.42.0",
+    "url": "https://github.com/Frog-Symphony/FDR-2.0-releases/releases/download/v2.42.1/FDR-2.42.1-windows-x64-delta.zip",
+    "size": 21505936,
+    "sha256": "5c3d664a3b5204603a4aa1d0191e8407f932b7fdfa79d116a74d0da10a5f3013"
   }
 }
